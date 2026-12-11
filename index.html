@@ -1,1 +1,240 @@
-index.html
+tengo que pegar este? 
+<!DOCTYPE html>
+<html lang="ca"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alimentació en motors Otto</title>
+<meta name="claude:search" content="Material didàctic interactiu en català sobre l’alimentació en motors Otto: fitxes de teoria, simulador de lambda, exercicis, targetes de repàs i avaluació autocorregible. Cobreix carburació, injecció mecànica, electrònica i directa, UEC i sensors.">
+<style>
+:root{--bg:#f2f5f4;--surf:#fff;--ink:#14262e;--mut:#5b6b72;--line:#d3dcdc;--acc:#1d4ed8;--accbg:#dbe6fd;--ok:#15803d;--okbg:#dcf3e3;--bad:#b42318;--badbg:#fbe3e0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1c21;--surf:#17282f;--ink:#e6eef0;--mut:#9db0b6;--line:#2c4048;--acc:#8ab4ff;--accbg:#1c2d52;--ok:#6fdc96;--okbg:#14351f;--bad:#ff8a7d;--badbg:#3d1c19;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1c21;--surf:#17282f;--ink:#e6eef0;--mut:#9db0b6;--line:#2c4048;--acc:#8ab4ff;--accbg:#1c2d52;--ok:#6fdc96;--okbg:#14351f;--bad:#ff8a7d;--badbg:#3d1c19;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Avenir Next","Segoe UI",system-ui,sans-serif}
+main{max-width:680px;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:1.5rem;line-height:1.2;margin:8px 0 4px}.sub{color:var(--mut);margin:0 0 14px;font-size:.95rem}
+nav{display:flex;gap:6px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;z-index:5}
+nav button{flex:1;padding:10px 6px;border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+section{display:none}section.on{display:block}
+details{background:var(--surf);border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:0 14px}
+summary{padding:13px 0;font-weight:700;cursor:pointer}details[open] summary{border-bottom:1px solid var(--line)}
+details ul{padding-left:18px;margin:10px 0}li{margin:4px 0}ol li{margin:6px 0}
+.key{background:var(--accbg);border-radius:8px;padding:8px 10px;margin:10px 0 14px;font-size:.93rem}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}.card h2{font-size:1.05rem;margin:0 0 8px}
+.tag{display:inline-block;background:var(--accbg);color:var(--acc);border-radius:6px;padding:1px 8px;font-size:.85rem;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:var(--acc);transition:width .2s}
+.row{font-size:.9rem;color:var(--mut)}
+.btn{display:inline-block;padding:10px 14px;border:1px solid var(--acc);background:var(--acc);color:var(--bg);border-radius:10px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}.btn.alt{background:transparent;color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{padding:9px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;font:inherit;cursor:pointer}.chip.used{opacity:.35;pointer-events:none}
+.seq{min-height:42px;padding:8px;border:1px dashed var(--line);border-radius:10px;margin:8px 0}
+select{width:100%;padding:9px;margin:4px 0 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.msg{font-weight:600;margin:8px 0}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.fc{min-height:120px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;border:1px solid var(--acc);border-radius:12px;background:var(--accbg);cursor:pointer;font-weight:600}
+.exp{font-size:.92rem;color:var(--mut);margin-top:6px}
+.good{color:var(--ok);font-weight:600}
+</style></head><body><main>
+<h1>Alimentació en motors Otto</h1>
+<p class="sub">Aprèn, practica i avalua’t</p>
+<nav role="tablist"><button role="tab" data-t="a" aria-selected="true">Aprèn</button><button role="tab" data-t="p" aria-selected="false">Practica</button><button role="tab" data-t="e" aria-selected="false">Avalua</button></nav>
+
+<section id="a" class="on">
+<details open><summary>1. Aire i gasolina</summary><ul>
+<li>El motor Otto crema una mescla <b>homogènia</b> d’aire i combustible, preparada per un carburador o per un equip d’injecció (mecànic, electromecànic o electrònic).</li>
+<li>La càrrega es controla amb la <b>papallona de gasos</b>, que regula l’ompliment dels cilindres.</li>
+<li>Aire pur: 21 % oxigen, 78 % nitrogen, 1 % argó. Densitat: 1,2928 kg/m³.</li>
+<li>Gasolina: 300-400 hidrocarburs del petroli, amb additius (detergents, anticorrosius, antioxidants, colorants).</li>
+<li><b>IO:</b> isooctà = 100, heptà = 0. Més IO permet més compressió i avanç. Un IO superior al recomanat no dona més potència; mai se’n pot usar un d’inferior.</li>
+<li>Sense plom: s’usen additius com el MTBE i mescles d’alcohol.</li>
+<li>Volàtil (ajuda en arrencada en fred i en acceleració), inestable si fa residus, dissolvent de gomes i plàstics, insoluble en aigua.</li></ul>
+<div class="key">Recorda: com menor és la temperatura d’ebullició, més volàtil és el combustible.</div></details>
+<details><summary>2. Combustió i tipus de mescla</summary><ul>
+<li>La bugia aporta l’energia inicial; la flama es propaga i es formen H₂O i CO₂.</li>
+<li><b>Estequiomètrica:</b> tot l’oxigen crema tot l’hidrocarbur. <b>Rica:</b> falta aire. <b>Pobra:</b> falta gasolina.</li>
+<li><b>λ</b> = aire real ÷ aire teòric.</li>
+<li>Lleugerament rica: màxim <b>parell</b>. Lleugerament pobra: mínim <b>consum específic</b>.</li>
+<li>Amb altes pressions i temperatures el nitrogen s’oxida: NO i NO₂ (<b>NOx</b>).</li></ul>
+<div class="key">Recorda: λ &lt; 1 rica, λ = 1 estequiomètrica, λ &gt; 1 pobra.</div></details>
+<details><summary>3. Carburació i circuits d’aire i combustible</summary><ul>
+<li>Combustible: dipòsit, bomba, filtre i carburador. Bomba mecànica o elèctrica, de membrana, ≈ 0,25 bar. L’elèctrica exigeix un sistema de seguretat que la desconnecti en un accident.</li>
+<li>Aire: filtre amb caixa, conductes, papallona i col·lectors. El filtre atura impureses i redueix sorolls.</li>
+<li>Filtres: <b>sec</b> (paper plegat, el més usat), <b>humit</b> (teixit metàl·lic amb oli) i <b>en bany d’oli</b>.</li>
+<li>Col·lectors: carburador i monopunt porten mescla i se solen escalfar; en multipunt només hi circula aire i es poden fer conductes llargs.</li>
+<li>La mescla ha de ser <b>gasosa, dosificada i homogènia</b>. Es vaporitza polvoritzant (aire a gran velocitat, Bernoulli) i escalfant (líquid de refrigeració a la base).</li></ul>
+<div class="key">Recorda: gasosa, dosificada i homogènia.</div></details>
+<details><summary>4. Classificació de la injecció</summary><ul>
+<li><b>Control:</b> mecànic, electromecànic, electrònic.</li>
+<li><b>Lloc:</b> indirecta (col·lector), directa (cambra), dual (directa en arrencada i alt règim; indirecta a baix i mig).</li>
+<li><b>Injectors:</b> monopunt (un, darrere la papallona) o multipunt (un per cilindre).</li>
+<li><b>Forma:</b> contínua o intermitent: simultània (tots), semiseqüencial (de 2 en 2), seqüencial (d’un en un amb la vàlvula oberta).</li>
+<li><b>UCE:</b> combinada (injecció + encesa) o no combinada.</li></ul></details>
+<details><summary>5. K-Jetronic (mecànica)</summary><ul>
+<li>Bosch, anys 70. K = continu. Els injectors donen combustible sempre que se superi la pressió de tarat.</li>
+<li>El <b>plat sonda</b> mesura l’aire i mou el distribuïdor-dosificador: més aire, més combustible.</li>
+<li>Tres pressions: <b>sistema</b> (bomba i regulador; el sobrant torna al dipòsit), <b>control</b> (vàlvula de dosificació) i <b>retenció</b> (evita bombolles en l’arrencada en calent).</li>
+<li>Circuit d’aire: filtre, plat sonda, caixa de papallones amb by-pass, vàlvula addicional de ralentí i col·lectors.</li></ul></details>
+<details><summary>6. KE-Jetronic i injecció electrònica</summary><ul>
+<li>KE = continu + electrònic, basat en el K. Un <b>actuador electrohidràulic</b> corregeix la mescla i no hi ha pressió de comandament.</li>
+<li>El plat sonda porta un <b>potenciòmetre</b> per saber l’enriquiment en acceleració. La UEC rep dades de temperatura, papallona i sonda lambda.</li>
+<li>L’actual és una gestió electrònica completa: injecció, encesa, antipol·lució, rendiment, confort i ventilació.</li></ul></details>
+<details><summary>7. La UEC</summary><ul>
+<li>És el cervell: calcula el combustible a partir dels sensors. Actualment és digital, amb un <b>microcontrolador</b>.</li>
+<li>Passos: 1) circuits filtren i digitalitzen els senyals; 2) el microcontrolador consulta la memòria; 3) genera els senyals per als actuadors; 4) uns amplificadors els donen potència.</li>
+<li>Incorpora autodiagnosi i pot haver-hi una UEC per bancada.</li></ul></details>
+<details><summary>8. Mesura de l’aire</summary><ul>
+<li>El requisit principal és mesurar l’aire: amb cabalímetre (cabal i temperatura) o amb sensor de pressió (pressió, temperatura, règim).</li>
+<li><b>Aleta-sonda:</b> gira amb el flux; un potenciòmetre en dona un senyal de voltatge lineal.</li>
+<li><b>Làmina calenta:</b> la més actual. Manté una ΔT fixa de 70 ºC amb l’aire i mesura la massa d’aire.</li>
+<li><b>Vòrtexs:</b> principi Kármán; mesura la freqüència dels remolins (sovint per ultrasons).</li>
+<li><b>Sensor MAP:</b> pressió absoluta al col·lector per un tub de buit; més pressió, més aire.</li>
+<li>Nous cabalímetres: sensors d’humitat, temperatura i pressió atmosfèrica per l’efecte del downsizing.</li></ul>
+<div class="key">Recorda: làmina calenta = massa d’aire; MAP = pressió.</div></details>
+<details><summary>9. Circuit de combustible multipunt</summary><ul>
+<li>Electrobomba → filtre → <b>rampa</b> → injectors. El sobrant torna al dipòsit.</li>
+<li><b>Rampa:</b> igualtat de pressió a tots els injectors i acumulador.</li>
+<li><b>Regulador:</b> manté constant la diferència de pressió rampa-col·lector (membrana, molla i presa de buit).</li>
+<li><b>Amortidor d’oscil·lacions:</b> absorbeix els impulsos de pressió en injecció simultània.</li>
+<li><b>Injector:</b> vàlvula electromagnètica; el debanat mou el nucli contra la molla. Avui són multiorifici.</li>
+<li><b>Sensor d’impacte:</b> desconnecta la bomba si no hi ha gir del cigonyal o en un cop fort (bola d’acer i imant; es rearma amb un botó).</li></ul></details>
+<details><summary>10. Control, papallona i ralentí</summary><ul>
+<li>La UEC calcula el <b>temps base</b> d’injecció (cabal d’aire, temperatura o pressió, règim) i el corregeix fins al <b>temps final</b>.</li>
+<li>Papallona: <b>interruptor</b> (ralentí i plena càrrega, tall en retenció) o <b>potenciòmetre</b> (posició i velocitat; d’1, 2 o 3 pistes).</li>
+<li>Ralentí estable amb correcció d’avanç (ràpida) i correcció de l’aire aspirat (lenta).</li>
+<li>Estabilitzadors: vàlvula d’aire addicional, lineal, rotatiu, motor pas a pas (PaP) i <b>papallona motoritzada</b> (accelerador electrònic, amb potenciòmetres duplicats i molla de recuperació).</li></ul></details>
+<details><summary>11. Sensors de règim, fase, pedals i altitud</summary><ul>
+<li><b>Règim i posició:</b> sensor inductiu amb corona dentada i una marca de referència. Per a start-stop calen sensors actius IC que detecten el sentit de gir.</li>
+<li><b>Fase:</b> indica el cilindre 1 en compressió (inductiu o Hall). Necessari per a injecció seqüencial.</li>
+<li><b>Accelerador electrònic:</b> sense unió mecànica; dos potenciòmetres o captadors Hall, capacitius o inductius.</li>
+<li><b>Fre i llum de fre:</b> desconnecten el regulador de velocitat. <b>Embragatge:</b> la UEC adapta la papallona al canvi.</li>
+<li><b>Altitud:</b> un MAP que mesura la pressió atmosfèrica per corregir injecció i avanç.</li>
+<li><b>Senyals de servei:</b> aire condicionat, palanca i canvi automàtic. La UEC dedueix la marxa comparant velocitat i rpm.</li></ul></details>
+<details><summary>12. Injecció directa de gasolina</summary><ul>
+<li>Injecta dins la cambra. Mitsubishi la va usar a mitjans dels anys 90.</li>
+<li>Necessita molta més pressió: bomba prèvia (≈ 6,5 bar) i bomba d’alta pressió. Injecció seqüencial.</li>
+<li>La UEC decideix durada, inici i pressió segons rpm i posició de papallona.</li>
+<li>Mescla <b>homogènia</b> o <b>estratificada</b>: estalvia combustible i redueix emissions.</li>
+<li><b>Baixa pressió</b> (3 tipus: pressió sempre elevada, regulació mecànica amb pujada en arrencada, regulada segons demanda). <b>Alta pressió:</b> bomba d’alta, vàlvula reguladora, distribuïdor, vàlvula limitadora, sensor de pressió i injectors.</li></ul></details>
+<details><summary>Glossari</summary><ul>
+<li><b>UEC/UCE:</b> unitat de control. <b>IO:</b> índex d’octà. <b>λ:</b> factor de riquesa.</li>
+<li><b>MAP:</b> pressió absoluta del col·lector. <b>NOx:</b> òxids de nitrogen. <b>PaP:</b> pas a pas.</li>
+<li><b>Jetronic:</b> marca Bosch d’injecció. <b>Rampa:</b> conducte comú dels injectors.</li></ul></details>
+</section>
+
+<section id="p">
+<div class="card"><h2>Simulador de λ</h2>
+<input id="lam" type="range" min="70" max="130" value="100" aria-label="Valor de lambda">
+<p>λ = <b id="lv">1,00</b> · <span class="tag" id="lt"></span></p>
+<div class="row">Parell</div><div class="bar"><i id="b1"></i></div>
+<div class="row">Consum específic (menys és millor)</div><div class="bar"><i id="b2"></i></div>
+<div class="row">NOx (orientatiu)</div><div class="bar"><i id="b3"></i></div>
+<p class="sub" id="lx"></p></div>
+<div class="card"><h2>Ordena el combustible (multipunt)</h2><div class="seq" id="s1"></div><div class="chips" id="c1"></div><div class="msg" id="m1"></div><button class="btn alt" id="r1">Reinicia</button></div>
+<div class="card"><h2>Ordena el camí de l’aire</h2><div class="seq" id="s2"></div><div class="chips" id="c2"></div><div class="msg" id="m2"></div><button class="btn alt" id="r2">Reinicia</button></div>
+<div class="card"><h2>Relaciona component i funció</h2><div id="mt"></div><button class="btn" id="mc">Comprova</button><div class="msg" id="mm"></div></div>
+<div class="card"><h2>Classifica el sistema</h2><div id="cl"></div><button class="btn" id="cc">Comprova</button><div class="msg" id="cm"></div></div>
+<div class="card"><h2>Targetes de repàs</h2><p class="sub">Toca la targeta per girar-la.</p><div class="fc" id="fc"></div><p class="sub" id="fn"></p><button class="btn alt" id="fb">Targeta següent</button></div>
+<div class="card"><h2>Verdader o fals</h2><p id="tq"></p><div class="chips"><button class="chip" data-v="1">Verdader</button><button class="chip" data-v="0">Fals</button></div><div class="msg" id="tm"></div><div class="exp" id="te"></div><button class="btn alt" id="tn">Següent</button></div>
+</section>
+
+<section id="e"><div class="card"><h2>Avaluació autocorregible</h2>
+<p class="sub">30 preguntes de test i 6 d’omplir. Es corregeixen a l’instant, amb explicació i nota final per blocs.</p>
+<div class="chips" id="fl"></div><div class="bar"><i id="pg" style="width:0"></i></div><div class="row" id="pt"></div></div>
+<div id="qs"></div>
+<div class="card" id="rs"><div class="msg" id="sc">Respon les preguntes per veure la nota.</div><div class="exp" id="bl"></div>
+<div class="chips"><button class="btn" id="b1n">Repeteix amb ordre nou</button><button class="btn alt" id="b2n">Repeteix només les errades</button></div></div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$$("nav button").forEach(b=>b.onclick=()=>{$$("nav button").forEach(x=>x.setAttribute("aria-selected",x===b));$$("section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.t));scrollTo(0,0)});
+const sh=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const g=(l,c,w)=>Math.max(8,Math.round(100*Math.exp(-((l-c)**2)/(2*w*w))));
+function lam(){const l=$("#lam").value/100;$("#lv").textContent=l.toFixed(2).replace(".",",");
+$("#lt").textContent=l<0.97?"Mescla rica":l>1.03?"Mescla pobra":"Estequiomètrica";
+$("#b1").style.width=g(l,.9,.17)+"%";$("#b2").style.width=(115-g(l,1.1,.2))+"%";$("#b3").style.width=g(l,1.05,.1)+"%";
+$("#lx").textContent=l<0.97?"Falta aire per cremar tot l’hidrocarbur. Lleugerament rica dona el màxim parell.":l>1.03?"Sobra aire. Lleugerament pobra dona el mínim consum específic.":"Tot l’oxigen es crema amb tot l’hidrocarbur."}
+$("#lam").oninput=lam;lam();
+function order(n,ORD,fin){let pos=0;const S=$("#s"+n),C=$("#c"+n),M=$("#m"+n);
+function go(){pos=0;S.textContent="";M.textContent="";M.className="msg";C.innerHTML="";sh(ORD).forEach(t=>{const b=document.createElement("button");b.className="chip";b.textContent=t;
+b.onclick=()=>{if(t===ORD[pos]){pos++;b.classList.add("used");S.textContent=ORD.slice(0,pos).join(" → ");M.textContent="";if(pos===ORD.length){M.textContent=fin;M.className="msg ok"}}else{M.textContent="No és el següent. Torna-ho a provar.";M.className="msg bad"}};C.append(b)})}
+$("#r"+n).onclick=go;go()}
+order(1,["Dipòsit","Electrobomba","Filtre","Rampa","Injectors"],"Correcte. El sobrant torna al dipòsit pel regulador.");
+order(2,["Filtre d’aire","Cabalímetre","Papallona","Col·lector","Cilindre"],"Correcte. L’aire es mesura abans de la papallona.");
+function pairs(box,btn,msg,P,opts){const O=opts||sh(P.map(p=>p[1]));
+$(box).innerHTML=P.map((p,i)=>`<label>${p[0]}<select data-i="${i}"><option value="">Tria…</option>${O.map(f=>`<option>${f}</option>`).join("")}</select></label>`).join("");
+$(btn).onclick=()=>{let n=0;$$(box+" select").forEach(s=>{const k=s.value===P[s.dataset.i][1];n+=k;s.style.borderColor=k?"var(--ok)":"var(--bad)"});
+$(msg).textContent=n+"/"+P.length+" correctes"+(n<P.length?". Revisa les marcades en vermell.":". Perfecte.");$(msg).className="msg "+(n==P.length?"ok":"bad")}}
+pairs("#mt","#mc","#mm",[["Sensor MAP","Mesura la pressió absoluta al col·lector"],["Sensor de fase","Detecta el cilindre 1 en compressió"],["Sensor d’impacte","Desconnecta la bomba en un cop fort"],["Làmina calenta","Manté una ΔT de 70 ºC amb l’aire"],["Regulador de pressió","Manté la pressió rampa-col·lector"],["Rampa","Iguala la pressió a tots els injectors"],["Plat sonda","Mesura l’aire al K-Jetronic"],["Amortidor","Absorbeix els impulsos de pressió"]]);
+pairs("#cl","#cc","#cm",[["K-Jetronic","Mecànic"],["KE-Jetronic","Electromecànic"],["Injector davant la vàlvula d’admissió","Indirecta"],["Injector dins la cambra","Directa"],["Directa en arrencada i indirecta a baix règim","Dual"],["Tots els injectors alhora","Simultània"],["Injectors de 2 en 2","Semiseqüencial"],["Injectors d’un en un","Seqüencial"]],["Mecànic","Electromecànic","Indirecta","Directa","Dual","Simultània","Semiseqüencial","Seqüencial"]);
+const FC=[["Què és λ?","Aire real ÷ aire teòric"],["IO de l’isooctà i de l’heptà","100 i 0"],["Mescla de màxim parell","Lleugerament rica"],["Mescla de mínim consum","Lleugerament pobra"],["Origen dels NOx","El nitrogen s’oxida amb altes pressions i temperatures"],["Filtre d’aire més usat","El sec, de paper plegat"],["Què mesura el plat sonda?","L’aire aspirat (K-Jetronic)"],["Tres pressions del K-Jetronic","Sistema, control i retenció"],["ΔT de la làmina calenta","70 ºC"],["Funció del regulador de pressió","Mantenir constant la pressió rampa-col·lector"],["Funció del sensor de fase","Detectar el cilindre 1 en compressió"],["Injecció dual","Directa en arrencada i alt règim; indirecta a baix i mig"],["Injecció seqüencial","Injectors d’un en un amb la vàlvula oberta"],["Pressió de la bomba prèvia en directa","≈ 6,5 bar"],["Circuits en injecció directa","Baixa pressió i alta pressió"],["Papallona motoritzada","Accelerador electrònic amb motor, molla i potenciòmetres duplicats"]];
+let fi=-1,back=false,fo=[];function nf(){if(fi<0||fi>=FC.length-1){fo=sh(FC);fi=-1}fi++;back=false;rf()}
+function rf(){$("#fc").textContent=back?fo[fi][1]:fo[fi][0];$("#fn").textContent=(fi+1)+" / "+FC.length}
+$("#fc").onclick=()=>{back=!back;rf()};$("#fb").onclick=nf;nf();
+const TF=[["Una mescla amb λ = 1,1 és rica.",0,"λ > 1 és mescla pobra."],["L’isooctà té un IO de 100.",1,"Per convenció, isooctà = 100 i heptà = 0."],["Un IO superior al recomanat dona més potència.",0,"Es pot usar, però no dona més potència."],["La bomba elèctrica necessita sensor d’impacte.",1,"Ha de desconnectar la bomba en un accident."],["El sensor de fase mesura la pressió del col·lector.",0,"Això ho fa el MAP; el de fase detecta el cilindre 1 en compressió."],["En injecció seqüencial s’injecta d’un en un.",1,"Amb la vàlvula d’admissió oberta."],["La injecció directa només té un circuit de pressió.",0,"Té baixa i alta pressió."],["El K-Jetronic és una injecció intermitent.",0,"És contínua (K = continu)."],["El cabalímetre de làmina calenta manté una ΔT de 70 ºC.",1,"Mesura així la massa d’aire."],["El regulador de pressió retorna el sobrant al dipòsit.",1,"Obre el retorn quan la pressió supera el tarat de la molla."],["En multipunt el col·lector porta mescla aire-gasolina.",0,"Només hi circula aire."],["La injecció monopunt té un injector per cilindre.",0,"Té un sol injector darrere la papallona."],["El filtre d’aire sec és el més utilitzat actualment.",1,"És de paper plegat en acordió."],["Amb accelerador electrònic hi ha unió mecànica pedal-papallona.",0,"No n’hi ha: la UEC regula la papallona."]];
+let ti=0;function tf(){ti=Math.floor(Math.random()*TF.length);$("#tq").textContent=TF[ti][0];$("#tm").textContent="";$("#te").textContent="";$("#tm").className="msg"}
+$$("[data-v]").forEach(b=>b.onclick=()=>{const k=+b.dataset.v===TF[ti][1];$("#tm").textContent=k?"Correcte.":"Incorrecte.";$("#tm").className="msg "+(k?"ok":"bad");$("#te").textContent=TF[ti][2]});
+$("#tn").onclick=tf;tf();
+/*Q*/
+const Q=[
+["Mescla","Quin és l’índex d’octà (IO) de l’isooctà?",["0","50","100","200"],2,"Per convenció, isooctà = 100 i heptà = 0."],
+["Mescla","Una mescla amb λ < 1 és…",["Pobra","Rica","Estequiomètrica","Homogènia"],1,"λ < 1: falta aire, mescla rica."],
+["Mescla","Quina mescla desenvolupa el major parell motor?",["Lleugerament rica","Lleugerament pobra","Estequiomètrica exacta","Molt pobra"],0,"La lleugerament rica dona el màxim parell."],
+["Mescla","Quina mescla dona el menor consum específic?",["Lleugerament pobra","Lleugerament rica","Molt rica","Cap"],0,"La lleugerament pobra minimitza el consum específic."],
+["Mescla","Els NOx es formen perquè el nitrogen…",["Crema amb la gasolina","S’oxida amb altes pressions i temperatures","Es condensa","Reacciona amb l’aigua"],1,"El nitrogen és inert en condicions normals."],
+["Mescla","Quina és la composició de l’aire pur?",["21 % O₂, 78 % N₂, 1 % Ar","78 % O₂, 21 % N₂, 1 % Ar","50 % O₂, 50 % N₂","21 % N₂, 78 % Ar, 1 % O₂"],0,"Aire pur: 21 % oxigen, 78 % nitrogen, 1 % argó."],
+["Mescla","Què passa si s’usa gasolina d’IO superior al recomanat?",["Més potència","No s’aconsegueix més potència","El motor s’espatlla","Augmenta el consum"],1,"Es pot usar, però no repercuteix en més potència."],
+["Circuits","Quina pressió genera una bomba de membrana de carburador?",["0,25 bar","6,5 bar","100 bar","3 bar"],0,"Són bombes de baixa pressió, ≈ 0,25 bar."],
+["Circuits","Quin filtre d’aire és el més utilitzat actualment?",["Sec","Humit","En bany d’oli","Ciclònic"],0,"El filtre sec, de paper plegat en acordió."],
+["Circuits","Quina és la funció del regulador de pressió?",["Filtrar combustible","Mantenir la diferència rampa-col·lector","Polvoritzar combustible","Mesurar l’aire"],1,"Manté constant la diferència de pressió entre rampa i col·lector."],
+["Circuits","Per a què serveix el sensor d’impacte?",["Mesurar l’aire","Desconnectar la bomba en un cop fort","Regular el ralentí","Detectar el picat"],1,"També la desconnecta si no hi ha gir del cigonyal."],
+["Circuits","Com es polvoritza el combustible al carburador?",["Amb alta pressió","Amb aire a gran velocitat (Bernoulli)","Amb ultrasons","Amb la bugia"],1,"L’aire a gran velocitat passa perpendicular als conductes de combustible."],
+["Injecció","Injecció seqüencial: els injectors s’obren…",["Tots alhora","De 2 en 2","D’un en un amb la vàlvula oberta","Contínuament"],2,"Simultània: tots; semiseqüencial: de 2 en 2."],
+["Injecció","La injecció dual usa injecció directa…",["A baixes rpm","En arrencada i a altes rpm","Només al ralentí","Mai"],1,"Indirecta a règims baixos i mitjos."],
+["Injecció","La injecció monopunt té…",["Un injector per cilindre","Un sol injector darrere la papallona","Dos injectors per cilindre","L’injector dins la cambra"],1,"Un injector per a tots els cilindres."],
+["Injecció","Una UEC combinada gestiona…",["Només la injecció","La injecció i l’encesa","Només l’encesa","El frenat"],1,"En la no combinada hi ha UEC independents."],
+["Mecànica","Què significa la K del K-Jetronic?",["Continu","Control","Combustible","Cabal"],0,"K = continu; Jetronic = injecció."],
+["Mecànica","Per a què serveix la pressió de retenció?",["Evitar bombolles en l’arrencada en calent","Dosificar el combustible","Polvoritzar","Regular el ralentí"],0,"Manté el circuit a pressió amb el motor aturat."],
+["Mecànica","Què mesura el plat sonda?",["La temperatura","L’aire aspirat","El règim de gir","La pressió d’oli"],1,"S’eleva segons l’aire i obre més la vàlvula de dosificació."],
+["Multipunt","Quina ΔT manté el cabalímetre de làmina calenta?",["30 ºC","50 ºC","70 ºC","100 ºC"],2,"Regula la temperatura de la làmina per mantenir 70 ºC."],
+["Multipunt","Què mesura el sensor MAP?",["Pressió absoluta al col·lector","Temperatura del refrigerant","Posició del cigonyal","Oxigen a l’escapament"],0,"A més pressió, més aire aspirat."],
+["Multipunt","Els mesuradors de vòrtexs es basen en…",["La calor","El principi Kármán Vortex","Un potenciòmetre","Un imant"],1,"Mesuren la freqüència dels remolins."],
+["Multipunt","Quina és la funció de la rampa d’injecció?",["Igualar la pressió a tots els injectors","Filtrar el combustible","Mesurar l’aire","Escalfar la gasolina"],0,"També actua d’acumulador."],
+["Multipunt","Què calcula primer la UEC?",["El temps base d’injecció","El temps final","L’IO","El nivell del dipòsit"],0,"Després el corregeix fins al temps final."],
+["Sensors","El sensor de fase detecta…",["El cilindre 1 en compressió","La temperatura","El pedal del fre","La pressió d’oli"],0,"Permet la injecció seqüencial."],
+["Sensors","Per què un potenciòmetre de papallona té dues pistes?",["Per corroborar la veracitat del senyal","Per mesurar la temperatura","Per detectar el sentit de gir","Per filtrar l’aire"],0,"El de dues pistes és el més habitual."],
+["Sensors","Quin sensor informa de la pressió atmosfèrica?",["Transmissor d’altitud","Sensor de fase","Sensor d’impacte","Interruptor d’embragatge"],0,"És un MAP que permet corregir injecció i avanç."],
+["Sensors","Per què se usen sensors actius IC en start-stop?",["Detecten el sentit de gir del cigonyal","Mesuren l’aire","Regulen la pressió","Filtren el combustible"],0,"Cal conèixer la posició exacta d’aturada."],
+["Directa","Quina pressió dona aprox. la bomba prèvia en directa?",["0,25 bar","6,5 bar","50 bar","200 bar"],1,"Alimenta la bomba d’alta pressió."],
+["Directa","Quants circuits té el sistema de combustible en directa?",["Un","Dos: baixa i alta pressió","Tres","Cap"],1,"Baixa pressió i alta pressió."]];
+const F=[["Mescla","L’isooctà té un IO igual a ___.",["100","cent"],"IO de l’isooctà = 100; el de l’heptà, 0."],
+["Mescla","Una mescla amb λ > 1 s’anomena mescla ___.",["pobra"],"λ > 1: sobra aire."],
+["Mecànica","Les tres pressions del K-Jetronic són sistema, control i ___.",["retencio"],"La de retenció evita bombolles en l’arrencada en calent."],
+["Multipunt","El cabalímetre de làmina calenta manté una ΔT de ___ ºC.",["70"],"Manté 70 ºC entre la làmina i l’aire."],
+["Sensors","El sensor de ___ detecta el cilindre 1 en compressió.",["fase"],"Permet la injecció seqüencial."],
+["Directa","La bomba prèvia de la injecció directa dona aproximadament ___ bar.",["6.5"],"Alimenta la bomba d’alta pressió."]];
+const IT=sh(Q.map((q,i)=>({t:"m",id:"m"+i,b:q[0],q:q[1],o:q[2],c:q[3],e:q[4]}))).concat(F.map((x,i)=>({t:"f",id:"f"+i,b:x[0],q:x[1],a:x[2],e:x[3]})));
+const nz=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/,/g,".").replace(/[^a-z0-9.]/g,"");
+let res={},cur=IT,blk="Totes";
+function fin(){const k=Object.keys(res).filter(i=>cur.some(x=>x.id===i)),ok=k.filter(i=>res[i]).length,n=cur.length;
+$("#pg").style.width=(100*k.length/n)+"%";$("#pt").textContent=k.length+" de "+n+" respostes";
+$("#sc").textContent=k.length<n?"Encerts: "+ok+"/"+k.length:"Nota final: "+(10*ok/n).toFixed(1).replace(".",",")+"/10 ("+ok+"/"+n+" encerts)";
+$("#sc").className="msg "+(k.length<n?"":ok/n>=.5?"ok":"bad");
+if(k.length<n){$("#bl").textContent="Acaba totes les preguntes per veure el resultat per blocs.";return}
+const by={};cur.forEach(x=>{by[x.b]=by[x.b]||[0,0];by[x.b][1]++;if(res[x.id])by[x.b][0]++});
+const w=Object.entries(by).filter(([b,v])=>v[0]<v[1]).map(([b])=>b);
+$("#bl").textContent=Object.entries(by).map(([b,v])=>b+": "+v[0]+"/"+v[1]).join(" · ")+(w.length?". Repassa: "+w.join(", ")+".":". Excel·lent, domines tot el temari.")}
+function draw(){const Q2=$("#qs");Q2.innerHTML="";cur.forEach((x,n)=>{const d=document.createElement("div");d.className="card";const p=document.createElement("p");p.style.fontWeight="600";p.style.margin="0 0 8px";p.textContent=(n+1)+". "+x.q;d.append(p);const ex=document.createElement("div");ex.className="exp";
+const done=(k,txt)=>{res[x.id]=k;ex.textContent=(k?"Correcte. ":"Incorrecte. ")+txt+x.e;ex.className="exp "+(k?"ok":"bad");fin()};
+if(x.t==="m"){sh(x.o.map((t,i)=>i)).forEach(oi=>{const b=document.createElement("button");b.className="chip";b.style.cssText="display:block;width:100%;text-align:left;margin:6px 0";b.textContent=x.o[oi];
+b.onclick=()=>{if(x.id in res)return;const k=oi===x.c;b.style.borderColor=k?"var(--ok)":"var(--bad)";b.style.background=k?"var(--okbg)":"var(--badbg)";
+if(!k)[...d.querySelectorAll("button")].find(y=>y.textContent===x.o[x.c]).style.borderColor="var(--ok)";done(k,"")};d.append(b)})}
+else{const i=document.createElement("input");i.style.cssText="width:100%;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit";i.setAttribute("aria-label","Resposta");
+const b=document.createElement("button");b.className="btn";b.style.marginTop="8px";b.textContent="Comprova";
+b.onclick=()=>{if(x.id in res||!i.value.trim())return;const k=x.a.some(a=>nz(a)===nz(i.value));i.style.borderColor=k?"var(--ok)":"var(--bad)";done(k,k?"":"Resposta: "+x.a[0]+". ")};d.append(i,b)}
+if(x.id in res){}d.append(ex);Q2.append(d)});fin()}
+function build(){const bs=["Totes",...new Set(IT.map(x=>x.b))];$("#fl").innerHTML="";bs.forEach(b=>{const c=document.createElement("button");c.className="chip";c.textContent=b;c.style.borderColor=b===blk?"var(--acc)":"";c.onclick=()=>{blk=b;res={};cur=sh(IT.filter(x=>b==="Totes"||x.b===b));build();draw()};$("#fl").append(c)})}
+$("#b1n").onclick=()=>{res={};cur=sh(IT.filter(x=>blk==="Totes"||x.b===blk));build();draw();scrollTo(0,0)};
+$("#b2n").onclick=()=>{const w=cur.filter(x=>res[x.id]===false);if(!w.length){$("#bl").textContent="No tens cap errada per repetir.";return}res={};cur=sh(w);draw();scrollTo(0,0)};
+build();draw();
+</script></body></html>
+
